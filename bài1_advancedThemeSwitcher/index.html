@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Theme Switcher SVG</title>
+
+<!-- ✅ FIX FOUC -->
+<script>
+    try {
+        let t = localStorage.getItem("theme");
+        if (!t) {
+        t = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        }
+        document.documentElement.dataset.theme = t;
+    } catch(e) {}
+</script>
+
+<style>
+    :root {
+        --bg: white;
+        --text: black;
+    }
+    [data-theme="dark"] {
+        --bg: #111;
+        --text: white;
+        --content: #1e1e1e;
+    }
+
+    body {
+        background: var(--bg);
+        color: var(--text);
+        font-family: sans-serif;
+        transition: 0.3s;
+    }
+
+    /* nút */
+    button {
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        padding: 10px;
+        border-radius: 50%;
+        border: none;
+        cursor: pointer;
+        background: #ccc;
+    }
+
+    /* icon */
+    svg {
+        width: 24px;
+        height: 24px;
+    }
+
+    .container{
+        display: flex;
+        justify-content: space-between;
+        padding: 0 20px;
+    }
+
+    .content {
+        padding: 20px 50px;
+        background: var(--content);
+        border-radius: 12px;
+    }
+        
+</style>
+</head>
+
+<body>
+    <div class="container">
+        <button id="btn">
+        <svg id="icon" viewBox="0 0 24 24"></svg>
+        </button>
+
+        <h1>Demo Theme</h1>
+    </div>
+    
+    <div class="content">
+        <p>
+        Công nghệ đang thay đổi cách con người tiếp cận thông tin mỗi ngày. 
+        Chỉ với một chiếc điện thoại hoặc máy tính, chúng ta có thể đọc tin tức, 
+        học tập và làm việc ở bất cứ đâu. Tuy nhiên, việc sử dụng màn hình trong 
+        thời gian dài, đặc biệt vào ban đêm, có thể gây mỏi mắt và ảnh hưởng đến 
+        sức khỏe. Vì vậy, chế độ Dark Mode ngày càng trở nên phổ biến, giúp giảm 
+        ánh sáng xanh và mang lại trải nghiệm dễ chịu hơn cho người dùng.
+        </p>
+        <img width="100%" src="DARK-VS-LIGHT-MODE-copy.webp" alt="lỗi hình ảnh"></img>
+    </div>
+
+<script>
+    const btn = document.getElementById("btn");
+    const icon = document.getElementById("icon");
+
+    function setTheme(t) {
+    document.documentElement.dataset.theme = t;
+    try { localStorage.setItem("theme", t); } catch(e) {}
+
+    // đổi icon
+    if (t === "dark") {
+        icon.innerHTML = `
+        <path d="M21 12.79A9 9 0 0111.21 3
+        7 7 0 0012 21a9 9 0 009-8.21z"
+        fill="currentColor"/>
+        `;
+    } else {
+        icon.innerHTML = `
+        <circle cx="12" cy="12" r="5" stroke="currentColor" stroke-width="2"/>
+        <line x1="12" y1="1" x2="12" y2="4" stroke="currentColor" stroke-width="2"/>
+        <line x1="12" y1="20" x2="12" y2="23" stroke="currentColor" stroke-width="2"/>
+        <line x1="4.2" y1="4.2" x2="6" y2="6" stroke="currentColor" stroke-width="2"/>
+        <line x1="18" y1="18" x2="19.8" y2="19.8" stroke="currentColor" stroke-width="2"/>
+        <line x1="1" y1="12" x2="4" y2="12" stroke="currentColor" stroke-width="2"/>
+        <line x1="21" y1="12" x2="24" y2="12" stroke="currentColor" stroke-width="2"/>
+        <line x1="4.2" y1="19.8" x2="6" y2="18" stroke="currentColor" stroke-width="2"/>
+        <line x1="18" y1="5.8" x2="19.8" y2="4" stroke="currentColor" stroke-width="2"/>
+        `;
+    }
+    }
+
+    btn.onclick = () => {
+    const cur = document.documentElement.dataset.theme;
+    setTheme(cur === "light" ? "dark" : "light");
+    };
+
+    /* init */
+    setTheme(document.documentElement.dataset.theme);
+</script>
+
+</body>
+</html>
